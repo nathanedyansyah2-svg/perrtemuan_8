@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:pertemuan_8/screens/Login_screen.dart';
+import 'package:pertemuan_8/screens/user_info_screen.dart';
 
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({Key? key}) : super(key: key);
@@ -16,7 +17,7 @@ class AuthWrapper extends StatelessWidget {
           );
          }
          if (snapshot.hasData) {
-          return UserInfoScreen(User: snapshot.data!);
+          return UserInfoScreen(user: snapshot.data!);
          }
          return const LoginScreen();
       },  
