@@ -1,11 +1,12 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:pertemuan_8/fcm_token_card.dart';
 
 class UserInfoScreen extends StatelessWidget {
   final User user;
   const UserInfoScreen({Key? key, required this.user}) : super(key: key);
 
-  Future<void> _Logout() async {
+  Future<void> _logout() async {
     await FirebaseAuth.instance.signOut();
   }
 
@@ -13,23 +14,26 @@ class UserInfoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dashnoard User'),
+        title: const Text('Dashboard User'),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            onPressed: _Logout, 
-            tooltip: 'Logout'
-            )
+            onPressed: _logout,
+            tooltip: 'Logout',
+          ),
         ],
       ),
-      body: Center(
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Icon(Icons.account_circle, size: 100, color: Colors.blue),
+              const CircleAvatar(
+                radius: 100,
+                backgroundImage: AssetImage('assets/images/freya.jpg'),
+              ),
               const SizedBox(height: 24),
               const Text(
                 'Login Berhasil!',
@@ -43,20 +47,28 @@ class UserInfoScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('UID:  ${user.uid}',
-                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                      Text(
+                        'UID: ${user.uid}',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       const SizedBox(height: 8),
                       Text('Email: ${user.email ?? "Tidak ada email"}'),
                       const SizedBox(height: 8),
-                      Text('Email Terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}'),
+                      Text(
+                        'Email Terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}',
+                      ),
                       const SizedBox(height: 8),
-                      Text('Terakhir Login: ${user.metadata.lastSignInTime.toString()}'),
+                      Text(
+                        'Terakhir Login: ${user.metadata.lastSignInTime.toString()}',
+                      ),
                     ],
                   ),
-                  ),
-              )
+                ),
+              ),
+               const SizedBox(height: 16),     // <-- BARU
+              const FcmTokenCard(),
             ],
-          ), 
+          ),
         ),
       ),
     );

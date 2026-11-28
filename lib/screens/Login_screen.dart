@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -10,7 +10,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _pwController = TextEditingController();
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -21,13 +21,16 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
+     
       await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: _emailController.text.trim(), 
-        password: _passwordController.text.trim(),
-        );
+        email: _emailController.text.trim(),
+        password: _pwController.text.trim(),
+      );
     } on FirebaseAuthException catch (e) {
+     
+
       setState(() {
-        _errorMessage = e.message ?? 'Terjadi kesalahan saat login.';
+        _errorMessage = '${e.code}: ${e.message}';
       });
     } finally {
       if (mounted) {
@@ -37,45 +40,59 @@ class _LoginScreenState extends State<LoginScreen> {
       }
     }
   }
+
   @override
   void dispose() {
     _emailController.dispose();
-    _passwordController.dispose();
+    _pwController.dispose();
     super.dispose();
   }
-  @override
+
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Login')),
-      body: Padding(padding: const EdgeInsets.all(24.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          if (_errorMessage != null) ...[
-            Text(_errorMessage!, style: const TextStyle(color: Colors.red)),
-            const SizedBox(height: 16),
-          ],
-          TextField(
-            controller: _emailController,
-            decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
-            keyboardType: TextInputType.emailAddress,
-          ),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _passwordController,
-            decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder()),
-            obscureText: true,
-          ),
-          const SizedBox(height: 24),
-          _isLoading
-            ? const CircularProgressIndicator()
-            : ElevatedButton(
-              onPressed: _login,
-              style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
-              child: const Text('Login'),
+      appBar: AppBar(title: Text('Login Forebase')),
+      body: Padding(
+        padding: EdgeInsetsGeometry.all(20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (_errorMessage != null)
+              Text(
+                _errorMessage!,
+                style: TextStyle(color: Colors.red),
+                textAlign: TextAlign.center,
               ),
-        ],
-      ),
+
+            SizedBox(height: 16),
+            TextField(
+              controller: _emailController,
+              decoration: InputDecoration(
+                labelText: 'Email',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.emailAddress,
+            ),
+            SizedBox(height: 16),
+            TextField(
+              controller: _pwController,
+              decoration: InputDecoration(
+                labelText: 'Password',
+                border: OutlineInputBorder(),
+              ),
+              obscureText: true,
+            ),
+            SizedBox(height: 24),
+            _isLoading
+                ? const CircularProgressIndicator()
+                : ElevatedButton(
+                    onPressed: _login,
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(double.infinity, 50),
+                    ),
+                    child: Text('login'),
+                  ),
+          ],
+        ),
       ),
     );
   }
