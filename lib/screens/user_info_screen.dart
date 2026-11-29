@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:pertemuan_8/fcm_token_card.dart';
+import 'package:pertemuan_8/notification_service.dart';
 
-class UserInfoScreen extends StatelessWidget {
+class UserInfoScreen extends StatefulWidget {
   final User user;
   const UserInfoScreen({Key? key, required this.user}) : super(key: key);
 
@@ -16,6 +17,34 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
 
   Future<void> _logout() async {
     await FirebaseAuth.instance.signOut();
+  }
+  
+  /// fungsi subscribe
+  Future<void> _subscribeKelas() async {
+    setState(() {
+      sedangMemproses = true;
+    });
+
+    final berhasil = await NotificationService.subscribeKelas();
+
+    if(!mounted) return;
+
+    setState(() {
+      sedangMemproses = false;
+
+      if (berhasil) {
+        statusTopic = 'Sudah Subscribe';
+      }
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(
+        berhasil
+        ? 'Berhasil Subscribe topic kelas'
+        : 'Gagal Subscribe topic kelas!',
+      ),
+      ),
+    );
   }
 
   @override
