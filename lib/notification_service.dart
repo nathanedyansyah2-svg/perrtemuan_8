@@ -111,7 +111,7 @@ class NotificationService {
     }
   }
 
-  static Future<bool> unsubsribeKelas() async {
+  static Future<bool> unsubscribeKelas() async {
     try {
       await _messaging.unsubscribeFromTopic('kelas');
 
