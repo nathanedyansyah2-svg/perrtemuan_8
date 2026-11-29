@@ -47,6 +47,36 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
     );
   }
 
+  ///fungsi unsubscribe
+   Future<void> _unsubscribeKelas() async {
+    setState(() {
+      sedangMemproses = true;
+    });
+
+    final berhasil = await NotificationService.unsubscribeKelas();
+
+    if (!mounted) return;
+
+    setState(() {
+      sedangMemproses = false;
+
+      if (berhasil) {
+        statusTopic = 'Sudah Unsubscribe';
+      }
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          berhasil
+          ? 'Berhasil Unsubscribe topic kelas!'
+          : 'Gagal Unsubscribe topic kelas!',
+        ),
+        ),
+      );
+   }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
