@@ -73,9 +73,6 @@ class NotificationService {
       debugPrint('[FCM] TOKEN BARU: $newToken');
     });
 
-    // 4. Subscribe ke topic "kelas" (untuk kirim ke banyak device sekaligus)
-    await _messaging.subscribeToTopic('kelas');
-
     // 5. FOREGROUND: pesan masuk saat aplikasi sedang dibuka
     FirebaseMessaging.onMessage.listen(_showForegroundNotification);
 
@@ -97,6 +94,20 @@ class NotificationService {
     final payload = launchDetails?.notificationResponse?.payload;
     if ((launchDetails?.didNotificationLaunchApp ?? false) && payload != null) {
       _openDetail(jsonDecode(payload) as Map<String, dynamic>);
+    }
+  }
+/// Subscribe ke topic kelas
+  static Future<bool> subscribeKelas() async {
+    try{
+      await _messaging.subscribeToTopic('kelas');
+
+      debugPrint('[FCM] Berhasil subscribe ke topic kelas');
+
+      return true;
+    } catch (e) {
+      debugPrint('[FCM] Gagal subscribe: $e');
+
+      return false;
     }
   }
 
