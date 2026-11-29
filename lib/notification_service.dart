@@ -111,6 +111,19 @@ class NotificationService {
     }
   }
 
+  static Future<bool> unsubsribeKelas() async {
+    try {
+      await _messaging.unsubscribeFromTopic('kelas');
+
+      debugPrint('[FCM] unsubscribe dari topic kelas');
+
+      return true;
+    } catch (e) {
+      debugPrint('[FCM] Gagal unsubscribe: $e');
+
+      return false; 
+    }
+  }
   /// Menampilkan notifikasi saat aplikasi di FOREGROUND.
   /// Android TIDAK menampilkan notifikasi FCM secara otomatis
   /// jika aplikasi sedang dibuka, jadi kita tampilkan sendiri.
