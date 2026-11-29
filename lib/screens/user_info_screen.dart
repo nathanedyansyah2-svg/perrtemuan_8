@@ -6,6 +6,14 @@ class UserInfoScreen extends StatelessWidget {
   final User user;
   const UserInfoScreen({Key? key, required this.user}) : super(key: key);
 
+   @override
+  State<UserInfoScreen> createState() => _UserInfoScreenState();
+}
+
+class _UserInfoScreenState extends State<UserInfoScreen> {
+  String statusTopic = 'Statusnya belum dipilih';
+  bool sedangMemproses = false;
+
   Future<void> _logout() async {
     await FirebaseAuth.instance.signOut();
   }
