@@ -149,6 +149,19 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           fontWeight: FontWeight.bold
                         ),
                       ),
+                      const SizedBox(height: 16),
+                      Text(
+                        statusTopic,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: statusTopic == 'Sudah Subscribe'
+                          ? Colors.green
+                          :statusTopic == 'Sudah Unsubscribe'
+                          ? Colors.red
+                          :Colors.green,
+                        ),
+                      )
                     ],
                   ), 
                 ),
