@@ -192,10 +192,14 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           ),
                         ),
                       ),
+                      if (sedangMemproses) ...[
+                        const SizedBox(height: 16),
+                        const CircularProgressIndicator(),
+                      ],
                     ],
                   ), 
                 ),
-              )
+              ),
             ],
           ),
         ),
