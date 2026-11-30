@@ -115,18 +115,18 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'UID: ${user.uid}',
+                        'UID: ${widget.user.uid}',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
-                      Text('Email: ${user.email ?? "Tidak ada email"}'),
+                      Text('Email: ${widget.user.email ?? "Tidak ada email"}'),
                       const SizedBox(height: 8),
                       Text(
-                        'Email Terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}',
+                        'Email Terverifikasi: ${widget.user.emailVerified ? "Ya" : "Tidak"}',
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Terakhir Login: ${user.metadata.lastSignInTime.toString()}',
+                        'Terakhir Login: ${widget.user.metadata.lastSignInTime.toString()}',
                       ),
                     ],
                   ),
