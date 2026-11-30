@@ -177,6 +177,21 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           ),
                           ),
                       ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: sedangMemproses 
+                          ? null
+                          : _unsubscribeKelas,
+                          icon: const Icon(Icons.notifications_off),
+                          label: const Text('Unsubscribe Topic Kelas'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                          ),
+                        ),
+                      ),
                     ],
                   ), 
                 ),
