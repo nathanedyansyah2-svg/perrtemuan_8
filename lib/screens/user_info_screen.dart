@@ -134,6 +134,25 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
               ),
                const SizedBox(height: 16),     // <-- BARU
               const FcmTokenCard(),
+              const SizedBox(height: 24),
+              /// card judul topic fcm
+              Card(
+                elevation: 4,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      const Text(
+                        'Pengaturan Topic FCM',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ],
+                  ), 
+                ),
+              )
             ],
           ),
         ),
