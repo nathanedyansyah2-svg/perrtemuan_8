@@ -159,9 +159,24 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           ? Colors.green
                           :statusTopic == 'Sudah Unsubscribe'
                           ? Colors.red
-                          :Colors.green,
+                          :Colors.grey,
                         ),
-                      )
+                      ),
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: sedangMemproses
+                          ? null
+                          : _subscribeKelas,
+                          icon: const Icon(Icons.notifications_active),
+                          label: const Text('Subscribe Topic Kelas'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green,
+                            foregroundColor: Colors.white,
+                          ),
+                          ),
+                      ),
                     ],
                   ), 
                 ),
