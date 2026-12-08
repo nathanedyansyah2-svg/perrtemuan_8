@@ -10,19 +10,18 @@ class NotificationDetailScreen extends StatelessWidget {
       ..remove('title')
       ..remove('body');
 
-
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Notifikasi')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-         Icon(
-          data['kategori'] == 'promo' 
-          ? Icons.shopping_cart
-          : Icons.notifications_active,
-          size: 80,
-          color: Colors.orange,
-         ),
+          Icon(
+            data['kategori'] == 'promo'
+                ? Icons.shopping_cart
+                : Icons.notifications_active,
+            size: 80,
+            color: Colors.orange,
+          ),
           const SizedBox(height: 16),
           Text(
             data['title']?.toString() ?? '-',
@@ -36,23 +35,25 @@ class NotificationDetailScreen extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const Divider(height: 32),
-          const Text(
-            'Data tambahan (data payload):',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          if (extraData.isEmpty) const Text('Tidak ada data tambahan.'),
-          ...extraData.entries.map(
-            (e) => Card(
-              child: ListTile(
-                title: Text(e.key),
-                subtitle: Text(e.value.toString()),
+          if (data["image"] != null) ...[
+            Image.network(data["image"]),
+            const Text(
+              'Data tambahan (data payload):',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            if (extraData.isEmpty) const Text('Tidak ada data tambahan.'),
+            ...extraData.entries.map(
+              (e) => Card(
+                child: ListTile(
+                  title: Text(e.key),
+                  subtitle: Text(e.value.toString()),
+                ),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
-
   }
 }
