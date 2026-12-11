@@ -144,27 +144,27 @@ Pengujian pengiriman notifikasi dilakukan menggunakan beberapa perangkat Android
 
 Notifikasi dikirim melalui Web Admin dan berhasil diterima oleh perangkat pengguna.
 
-**Notifikasi HP Ilyas**
+**1. Notifikasi Dari HP Ilyas**
 
 <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/2983046b-9f07-47d9-8e71-54a3e1acdce4" />
 
 
-**Notifikasi HP Rani**
+**2. Notifikasi Dari HP Rani**
 
 <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/72a96571-581f-43f2-a8be-6cf5f0635231" />
 
 
-**Notifikasi HP Deny**
+**3. Notifikasi Dari HP Deny**
 
 <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/3524d272-2c45-45df-b9cf-ada50308ce7d" />
 
 
-**Notifikasi HP Azril**
+**4. Notifikasi Dari HP Azril**
 
 <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/2d3b6bb3-55ae-41b8-b0e7-60618d3a5452" />
 
 
-**Notifikasi HP Firlo**
+**5. Notifikasi Dari HP Firlo**
 
 <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/ae1ee879-283e-48a9-99f0-0adb619ebfea" />
 
@@ -289,6 +289,7 @@ Dengan menggunakan Ngrok, aplikasi Flutter pada perangkat Android dapat mengakse
 
 ### Bukti Ngrok Tunneling
 
+<img width="1468" height="742" alt="image" src="https://github.com/user-attachments/assets/fac3a9f6-9d82-4914-80b1-5ac8355f9b36" />
 
 
 ## 📚 API Endpoints
