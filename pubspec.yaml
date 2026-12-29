@@ -42,6 +42,12 @@ dependencies:
   http: ^1.6.0
   url_launcher: ^6.3.3 # [Materi 10] tombol telepon di ruang chat
 
+# [Materi 12] Pelacak Lari
+  geolocator: ^14.0.1 # posisi GPS + izin lokasi
+  flutter_map: ^8.4.0 # peta OpenStreetMap (tanpa API key)
+  latlong2: ^0.10.1 # tipe LatLng untuk flutter_map
+  geocoding: ^5.1.0 # koordinat menjadi nama jalan
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
