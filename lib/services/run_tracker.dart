@@ -1,6 +1,6 @@
 import 'dart:math' as math;
  
-import 'package:login_firebase/models/run.dart';
+import 'package:pertemuan_8/models/run.dart';
  
 /// [Materi 12] "Otak" pelacak lari: menghitung jarak, waktu, pace, dan
 /// pace tiap km dari titik-titik GPS.

@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' show LatLng; // latlong2 juga punya kelas Path → ambil LatLng saja
-import 'package:login_firebase/models/run.dart';
+import 'package:pertemuan_8/models/run.dart';
 import 'package:url_launcher/url_launcher.dart';
  
 /// [Materi 12] Warna & widget pelacak lari (mengikuti desain "Pelacak lari").
