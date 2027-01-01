@@ -1,0 +1,35 @@
+appId: com.example.pertemuan_8
+name: Auto Login ke Dashboard
+---
+# Use case 1: Login otomatis akun anom@test.com dan tunggu Dashboard termuat dari API.
+# Tidak menutup aplikasi agar flow 02_buka_chat bisa langsung lanjut dari Dashboard.
+
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+
+- extendedWaitUntil:
+    visible: "Selamat Datang"
+    timeout: 15000
+
+- tapOn:
+    id: "login_email"
+- inputText: "anom@test.com"
+- hideKeyboard
+
+- tapOn:
+    id: "login_password"
+- inputText: "anom123"
+- hideKeyboard
+
+- tapOn:
+    id: "login_submit"
+
+# Pastikan berhasil masuk Dashboard & data API selesai dimuat
+- extendedWaitUntil:
+    visible: "Dashboard"
+    timeout: 25000
+- extendedWaitUntil:
+    visible: "Statistik"
+    timeout: 20000

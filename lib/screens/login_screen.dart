@@ -165,83 +165,93 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 16),
                         ],
-                        TextFormField(
-                          controller: _emailController,
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.next,
-                          decoration: _inputDecoration(
-                            label: 'Email',
-                            hint: 'nama@kampus.ac.id',
-                            icon: Icons.email_outlined,
+                        Semantics(
+                          identifier: 'login_email',
+                          child: TextFormField(
+                            controller: _emailController,
+                            keyboardType: TextInputType.emailAddress,
+                            textInputAction: TextInputAction.next,
+                            decoration: _inputDecoration(
+                              label: 'Email',
+                              hint: 'nama@kampus.ac.id',
+                              icon: Icons.email_outlined,
+                            ),
+                            validator: (v) {
+                              final text = v?.trim() ?? '';
+                              if (text.isEmpty) return 'Email wajib diisi';
+                              if (!text.contains('@')) {
+                                return 'Format email tidak valid';
+                              }
+                              return null;
+                            },
                           ),
-                          validator: (v) {
-                            final text = v?.trim() ?? '';
-                            if (text.isEmpty) return 'Email wajib diisi';
-                            if (!text.contains('@')) {
-                              return 'Format email tidak valid';
-                            }
-                            return null;
-                          },
                         ),
                         const SizedBox(height: 14),
-                        TextFormField(
-                          controller: _pwController,
-                          obscureText: _obscurePw,
-                          textInputAction: TextInputAction.done,
-                          onFieldSubmitted: (_) => _login(),
-                          decoration: _inputDecoration(
-                            label: 'Password',
-                            hint: 'Masukkan password',
-                            icon: Icons.lock_outline,
-                            suffixIcon: IconButton(
-                              tooltip: _obscurePw
-                                  ? 'Tampilkan password'
-                                  : 'Sembunyikan password',
-                              icon: Icon(
-                                _obscurePw
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
-                                color: Colors.black54,
+                        Semantics(
+                          identifier: 'login_password',
+                          child: TextFormField(
+                            controller: _pwController,
+                            obscureText: _obscurePw,
+                            textInputAction: TextInputAction.done,
+                            onFieldSubmitted: (_) => _login(),
+                            decoration: _inputDecoration(
+                              label: 'Password',
+                              hint: 'Masukkan password',
+                              icon: Icons.lock_outline,
+                              suffixIcon: IconButton(
+                                tooltip: _obscurePw
+                                    ? 'Tampilkan password'
+                                    : 'Sembunyikan password',
+                                icon: Icon(
+                                  _obscurePw
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
+                                  color: Colors.black54,
+                                ),
+                                onPressed: () =>
+                                    setState(() => _obscurePw = !_obscurePw),
                               ),
-                              onPressed: () =>
-                                  setState(() => _obscurePw = !_obscurePw),
                             ),
+                            validator: (v) {
+                              if (v == null || v.isEmpty) {
+                                return 'Password wajib diisi';
+                              }
+                              return null;
+                            },
                           ),
-                          validator: (v) {
-                            if (v == null || v.isEmpty) {
-                              return 'Password wajib diisi';
-                            }
-                            return null;
-                          },
                         ),
                         const SizedBox(height: 22),
                         SizedBox(
                           height: 48,
-                          child: ElevatedButton(
-                            onPressed: _isLoading ? null : _login,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: ChatColors.primary,
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                          child: Semantics(
+                            identifier: 'login_submit',
+                            button: true,
+                            child: ElevatedButton(
+                              onPressed: _isLoading ? null : _login,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: ChatColors.primary,
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
                               ),
+                              child: _isLoading
+                                  ? const SizedBox(
+                                      width: 22,
+                                      height: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.5,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : const Text(
+                                      'Masuk',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                             ),
-                            child: _isLoading
-                                ? const SizedBox(
-                                    width: 22,
-                                    height: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2.5,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : const Text(
-                                    'Masuk',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
                           ),
                         ),
                       ],
@@ -256,13 +266,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       'Belum punya akun?',
                       style: TextStyle(color: Colors.black54),
                     ),
-                    TextButton(
-                      onPressed: _isLoading ? null : _openRegister,
-                      child: const Text(
-                        'Daftar',
-                        style: TextStyle(
-                          color: ChatColors.primary,
-                          fontWeight: FontWeight.w600,
+                    Semantics(
+                      identifier: 'login_to_register',
+                      button: true,
+                      child: TextButton(
+                        onPressed: _isLoading ? null : _openRegister,
+                        child: const Text(
+                          'Daftar',
+                          style: TextStyle(
+                            color: ChatColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),

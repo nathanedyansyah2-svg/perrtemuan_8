@@ -214,7 +214,7 @@ class RunMap extends StatelessWidget {
         TileLayer(
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           // Wajib menurut aturan OpenStreetMap: kenalkan nama aplikasi kita
-          userAgentPackageName: 'com.example.login_firebase',
+          userAgentPackageName: 'com.example.pertemuan_8',
         ),
         if (route.length >= 2)
  PolylineLayer(polylines: [

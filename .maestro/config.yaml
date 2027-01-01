@@ -1,0 +1,8 @@
+flows:
+  - "01_login.yaml"
+  - "02_buka_chat.yaml"
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - "01_login"
+    - "02_buka_chat"

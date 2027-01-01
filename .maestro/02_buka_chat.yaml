@@ -1,0 +1,17 @@
+appId: com.example.pertemuan_8
+name: Buka Fitur Chat dari Dashboard
+---
+# Use case 2: Lanjut langsung dari Dashboard hasil flow 01_login (tanpa logout / login ulang).
+
+- assertVisible: "Dashboard"
+
+# Ketuk kartu / tombol Chat di Dashboard
+- tapOn:
+    text: "Chat"
+    index: 0
+
+# Pastikan halaman daftar Chat terbuka
+- extendedWaitUntil:
+    visible: "Cari"
+    timeout: 15000
+- assertVisible: "Chat baru"
